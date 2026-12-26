@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Architecture | EduMind</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f8fc;
+            color: #263445;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #102a43;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #2563eb;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+
+        header a:hover {
+            background: #1d4ed8;
+        }
+
+        .hero {
+            background: #dbeafe;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h2 {
+            color: #102a43;
+            font-size: 32px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .level {
+            margin: 40px 0;
+        }
+
+        .level h2 {
+            color: #102a43;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 8px;
+        }
+
+        .lesson {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+        }
+
+        .lesson h3 {
+            color: #1d4ed8;
+            margin-top: 0;
+        }
+
+        details {
+            margin-top: 12px;
+        }
+
+        summary {
+            color: #2563eb;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .feature-card h3 {
+            color: #102a43;
+        }
+
+        .feature-card p {
+            min-height: 50px;
+        }
+
+        .feature-card a {
+            text-decoration: none;
+        }
+
+        .quiz-box {
+            background: #e0f2fe;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+
+        .quiz-box button {
+            display: block;
+            margin: 10px 0;
+            background: white;
+            color: #102a43;
+            border: 1px solid #2563eb;
+        }
+
+        .quiz-box button:hover {
+            background: #dbeafe;
+        }
+
+        #result {
+            font-weight: bold;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 30px;
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #102a43;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>EduMind | Architecture</h1>
+        <a href="index.html">Home</a>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h2>Complete Architecture Course</h2>
+
+        <p>
+            Learn Architecture from Beginner to Advanced Level.
+            Explore design, drawing, modeling and visualization.
+        </p>
+    </section>
+
+    <main>
+
+        <!-- Introduction -->
+        <h2>Welcome to Architecture</h2>
+
+        <p>
+            Architecture is the art and science of planning,
+            designing and constructing buildings and spaces.
+            It combines creativity, engineering, technology
+            and human needs.
+        </p>
+
+        <!-- Beginner -->
+        <section class="level">
+
+            <h2>Level 1: Beginner</h2>
+
+            <p>Learn the fundamental concepts of architecture.</p>
+
+            <div class="lesson">
+                <h3>Lesson 1: Introduction to Architecture</h3>
+
+                <p>
+                    Architecture is the process of planning,
+                    designing and constructing buildings and spaces.
+                </p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <p>
+                        Architecture combines art, science and
+                        technology to create useful and attractive
+                        environments.
+                    </p>
+
+                    <ul>
+                        <li>Building Function</li>
+                        <li>Safety and Structure</li>
+                        <li>Appearance and Creativity</li>
+                        <li>Comfort and Accessibility</li>
+                        <li>Environmental Impact</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 2: History of Architecture</h3>
+
+                <p>
+                    Explore how architectural styles have
+                    changed throughout history.
+                </p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Ancient Egyptian Architecture</li>
+                        <li>Greek and Roman Architecture</li>
+                        <li>Gothic Architecture</li>
+                        <li>Renaissance Architecture</li>
+                        <li>Modern Architecture</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 3: Basic Design Principles</h3>
+
+                <p>Understand the principles of architectural design.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Balance</li>
+                        <li>Proportion and Scale</li>
+                        <li>Rhythm and Repetition</li>
+                        <li>Contrast</li>
+                        <li>Unity and Harmony</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 4: Elements of Architecture</h3>
+
+                <p>Learn the basic elements of architectural design.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Line and Shape</li>
+                        <li>Form and Space</li>
+                        <li>Light and Shadow</li>
+                        <li>Texture and Color</li>
+                        <li>Structure and Materials</li>
+                    </ul>
+                </details>
+            </div>
+
+        </section>
+
+        <!-- Intermediate -->
+        <section class="level">
+
+            <h2>Level 2: Intermediate</h2>
+
+            <p>Develop practical architectural design skills.</p>
+
+            <div class="lesson">
+                <h3>Lesson 5: Architectural Drawing</h3>
+
+                <p>Learn technical architectural drawings.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Floor Plans</li>
+                        <li>Elevations</li>
+                        <li>Building Sections</li>
+                        <li>Dimensions and Scale</li>
+                        <li>Architectural Symbols</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 6: Building Materials</h3>
+
+                <p>Discover materials used in building construction.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Concrete</li>
+                        <li>Steel</li>
+                        <li>Wood</li>
+                        <li>Glass</li>
+                        <li>Brick and Stone</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 7: Structural Systems</h3>
+
+                <p>Understand how buildings support loads.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Foundations</li>
+                        <li>Columns and Beams</li>
+                        <li>Walls and Floors</li>
+                        <li>Roof Structures</li>
+                        <li>Load Distribution</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 8: Interior Design</h3>
+
+                <p>Learn to design comfortable indoor spaces.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Space Planning</li>
+                        <li>Furniture Arrangement</li>
+                        <li>Lighting Design</li>
+                        <li>Color Selection</li>
+                        <li>Interior Materials</li>
+                    </ul>
+                </details>
+            </div>
+
+        </section>
+
+        <!-- Advanced -->
+        <section class="level">
+
+            <h2>Level 3: Advanced</h2>
+
+            <p>Explore advanced architectural technologies.</p>
+
+            <div class="lesson">
+                <h3>Lesson 9: 3D Modeling and Visualization</h3>
+
+                <p>Learn to create digital building models.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Introduction to 3D Modeling</li>
+                        <li>Digital Building Models</li>
+                        <li>3D Visualization</li>
+                        <li>Rendering Concepts</li>
+                        <li>Architectural Software</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 10: Sustainable Architecture</h3>
+
+                <p>Explore environmentally responsible building design.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Energy-Efficient Buildings</li>
+                        <li>Natural Lighting and Ventilation</li>
+                        <li>Water Conservation</li>
+                        <li>Renewable Energy</li>
+                        <li>Green Building Materials</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 11: Urban Planning</h3>
+
+                <p>Understand city and community planning.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>City Planning</li>
+                        <li>Road and Transport Systems</li>
+                        <li>Public Spaces</li>
+                        <li>Residential Planning</li>
+                        <li>Sustainable Cities</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 12: Professional Architecture Project</h3>
+
+                <p>Apply your knowledge to a practical project.</p>
+
+                <details>
+                    <summary>Read Project Details</summary>
+
+                    <p>Project: Design a small residential house.</p>
+
+                    <ul>
+                        <li>Create a basic floor plan.</li>
+                        <li>Select building materials.</li>
+                        <li>Plan natural lighting and ventilation.</li>
+                        <li>Create a simple 3D model.</li>
+                        <li>Present your design.</li>
+                    </ul>
+                </details>
+            </div>
+
+        </section>
+
+        <!-- Practical Skills -->
+        <section class="level">
+
+            <h2>Level 4: Practical Architectural Skills</h2>
+
+            <div class="lesson">
+                <h3>Lesson 13: 2D Modeling</h3>
+
+                <p>Learn two-dimensional architectural drawings.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>2D Geometry</li>
+                        <li>Lines and Shapes</li>
+                        <li>Dimensions</li>
+                        <li>Layers</li>
+                        <li>2D CAD Drawings</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 14: Floor Plan Design</h3>
+
+                <p>Learn room layouts and building arrangements.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Room Layout</li>
+                        <li>Doors and Windows</li>
+                        <li>Wall Thickness</li>
+                        <li>Furniture Layout</li>
+                        <li>House Floor Plans</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 15: Elevation Drawing</h3>
+
+                <p>Understand exterior building views.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Front Elevation</li>
+                        <li>Rear Elevation</li>
+                        <li>Side Elevation</li>
+                        <li>Building Height</li>
+                        <li>Facade Design</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 16: Site Analysis</h3>
+
+                <p>Study a building site before designing.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Site Location and Boundaries</li>
+                        <li>Sun Path and Orientation</li>
+                        <li>Wind Direction</li>
+                        <li>Topography</li>
+                        <li>Road Access</li>
+                        <li>Environmental Conditions</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 17: 3D Modeling</h3>
+
+                <p>Transform 2D drawings into 3D models.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>3D Geometry</li>
+                        <li>Walls and Floors</li>
+                        <li>Doors and Windows</li>
+                        <li>Materials and Textures</li>
+                        <li>Complete Building Models</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 18: Architectural Rendering</h3>
+
+                <p>Create realistic architectural visualizations.</p>
+
+                <details>
+                    <summary>Read Full Lesson</summary>
+
+                    <ul>
+                        <li>Lighting and Shadows</li>
+                        <li>Materials and Textures</li>
+                        <li>Camera Angles</li>
+                        <li>Interior Rendering</li>
+                        <li>Exterior Rendering</li>
+                    </ul>
+                </details>
+            </div>
+
+        </section>
+
+        <!-- Architecture Feature Center -->
+        <section class="level">
+
+            <h2>Architecture Design Studio</h2>
+
+            <p>
+                Explore professional architecture tools,
+                practice design and develop your skills.
+            </p>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <h3>1. Floor Plan Studio</h3>
+                    <p>Create building layouts and room arrangements.</p>
+                    <a href="floor-plan-studio.html">
+                        <button>Open Floor Plan Studio</button>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <h3>2. 2D Drawing Studio</h3>
+                    <p>Practice 2D architectural drawings.</p>
+                    <a href="drawing-studio.html">
+                        <button>Open 2D Drawing Studio</button>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <h3>3. 3D Model Viewer</h3>
+                    <p>Explore three-dimensional building models.</p>
+                    <a href="3d-model-viewer.html">
+                        <button>Open 3D Model Viewer</button>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <h3>4. Site Analysis Tool</h3>
+                    <p>Study site location, sun path and surroundings.</p>
+                    <a href="site-analysis.html">
+                        <button>Open Site Analysis</button>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <h3>5. Rendering Gallery</h3>
+                    <p>Explore architectural rendering and visualization.</p>
+                    <a href="rendering-gallery.html">
+                        <button>Open Rendering Gallery</button>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <h3>6. Architecture Calculator</h3>
+                    <p>Calculate areas, dimensions and drawing scales.</p>
+                    <a href="architecture-calculator.html">
+                        <button>Open Calculator</button>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <h3>7. Student Portfolio</h3>
+                    <p>Organize and showcase architectural projects.</p>
+                    <a href="student-portfolio.html">
+                        <button>Open Student Portfolio</button>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <h3>8. AI Design Assistant</h3>
+                    <p>Get help understanding architectural concepts.</p>
+                    <a href="ai-design-assistant.html">
+                        <button>Open AI Assistant</button>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <h3>9. Material Library</h3>
+                    <p>Explore building materials and their properties.</p>
+                    <a href="material-library.html">
+                        <button>Open Material Library</button>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <h3>10. Software Tutorials</h3>
+                    <p>Learn AutoCAD, Revit, SketchUp and Blender.</p>
+                    <a href="software-tutorials.html">
+                        <button>Open Software Tutorials</button>
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Practice Quiz -->
+        <section class="quiz-box">
+
+            <h2>Architecture Practice Quiz</h2>
+
+            <p>
+                <strong>Question 1:</strong>
+                What is the main purpose of architecture?
+            </p>
+
+            <button onclick="checkAnswer('a')">
+                A. Designing buildings and spaces
+            </button>
+
+            <button onclick="checkAnswer('b')">
+                B. Cooking food
+            </button>
+
+            <button onclick="checkAnswer('c')">
+                C. Playing sports
+            </button>
+
+            <p id="result"></p>
+
+        </section>
+
+        <!-- Back to Home -->
+        <a href="index.html" class="back-button">
+            Back to Home
+        </a>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 EduMind. All Rights Reserved.</p>
+        <p>Learning Without Limits!</p>
+    </footer>
+
+    <script>
+        function checkAnswer(answer) {
+
+            const result = document.getElementById("result");
+
+            if (answer === "a") {
+
+                result.textContent =
+                    "Correct! Architecture is about designing buildings and spaces.";
+
+                result.style.color = "green";
+
+            } else {
+
+                result.textContent = "Incorrect. Try again!";
+
+                result.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>

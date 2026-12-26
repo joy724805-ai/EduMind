@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMind - Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7ff;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .quiz-box {
+            background: white;
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #4f46e5;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            background: #eef2ff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .option:hover {
+            background: #c7d2fe;
+        }
+
+        #feedback {
+            font-weight: bold;
+            margin: 20px;
+        }
+
+        #next {
+            background: #4f46e5;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="quiz-box">
+
+        <h1>EduMind Quiz</h1>
+
+        <p id="progress">Question 1 of 5</p>
+
+        <h2 id="question">Loading question...</h2>
+
+        <div id="options"></div>
+
+        <p id="feedback"></p>
+
+        <button id="next" onclick="nextQuestion()" hidden>
+            Next Question
+        </button>
+
+        <h3 id="score"></h3>
+
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "What is 5 + 5?",
+                options: ["8", "10", "15", "20"],
+                answer: "10"
+            },
+            {
+                question: "Which language is used for web structure?",
+                options: ["Python", "Java", "HTML", "C++"],
+                answer: "HTML"
+            },
+            {
+                question: "What is the capital of Bangladesh?",
+                options: ["Dhaka", "Chittagong", "Sylhet", "Khulna"],
+                answer: "Dhaka"
+            },
+            {
+                question: "Which planet is known as the Red Planet?",
+                options: ["Earth", "Mars", "Jupiter", "Venus"],
+                answer: "Mars"
+            },
+            {
+                question: "What is 10 x 5?",
+                options: ["15", "40", "50", "100"],
+                answer: "50"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function showQuestion() {
+            answered = false;
+
+            const q = questions[currentQuestion];
+
+            document.getElementById("progress").textContent =
+                `Question ${currentQuestion + 1} of ${questions.length}`;
+
+            document.getElementById("question").textContent = q.question;
+
+            document.getElementById("feedback").textContent = "";
+            document.getElementById("next").hidden = true;
+
+            const optionsDiv = document.getElementById("options");
+            optionsDiv.innerHTML = "";
+
+            q.options.forEach(option => {
+                const button = document.createElement("button");
+
+                button.textContent = option;
+                button.className = "option";
+
+                button.onclick = () => checkAnswer(option);
+
+                optionsDiv.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selected) {
+            if (answered) return;
+
+            answered = true;
+
+            const correct = questions[currentQuestion].answer;
+
+            if (selected === correct) {
+                score++;
+                document.getElementById("feedback").textContent =
+                    "Correct! Great job!";
+            } else {
+                document.getElementById("feedback").textContent =
+                    "Incorrect! Correct answer: " + correct;
+            }
+
+            document.querySelectorAll(".option").forEach(button => {
+                button.disabled = true;
+            });
+
+            document.getElementById("next").hidden = false;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                document.querySelector(".quiz-box").innerHTML = `
+                    <h1>Quiz Completed!</h1>
+                    <h2>Your Score: ${score} / ${questions.length}</h2>
+                    <p>Thank you for learning with EduMind!</p>
+                    <button id="next" onclick="location.reload()">
+                        Try Again
+                    </button>
+                `;
+            }
+        }
+
+        showQuestion();
+    </script>
+
+</body>
+</html>

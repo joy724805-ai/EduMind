@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMind | Global Education Platform</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f8fc;
+        }
+
+        header {
+            background-color: #102a43;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #7dd3fc;
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .auth-buttons a {
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .sign-in {
+            color: white;
+            border: 1px solid white;
+        }
+
+        .sign-in:hover {
+            background-color: white;
+            color: #102a43;
+        }
+
+        .sign-up {
+            background-color: #2563eb;
+            color: white;
+            border: 1px solid #2563eb;
+        }
+
+        .sign-up:hover {
+            background-color: #1d4ed8;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+            background-color: #dbeafe;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            color: #102a43;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        section {
+            padding: 45px 8%;
+            text-align: center;
+        }
+
+        .subjects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .subject-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .subject-card h3 {
+            color: #102a43;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        #quiz {
+            background-color: #e0f2fe;
+        }
+
+        #about {
+            background-color: white;
+        }
+
+        footer {
+            background-color: #102a43;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .auth-buttons {
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>EduMind</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <!-- Account Buttons -->
+        <div class="auth-buttons">
+            <a href="auth.html" class="sign-in">Sign In</a>
+            <a href="auth.html" class="sign-up">Sign Up</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h2>Welcome to EduMind</h2>
+
+        <p>Your Global AI Education Platform</p>
+
+        <p>Learn Anything, Anywhere, Anytime.</p>
+
+        <button onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">
+            Start Learning
+        </button>
+    </section>
+
+    <!-- Subjects Section -->
+    <section id="subjects">
+        <h2>Explore Subjects</h2>
+
+        <p>Discover knowledge and improve your skills with EduMind.</p>
+
+        <div class="subjects-container">
+
+            <div class="subject-card">
+                <h3>Mathematics</h3>
+                <p>Learn mathematics, algebra and problem-solving.</p>
+                <a href="mathematics.html"><button>Explore</button></a>
+            </div>
+
+            <div class="subject-card">
+                <h3>Computer Science</h3>
+                <p>Explore programming, technology and computing.</p>
+                <a href="computer-science.html"><button>Explore</button></a>
+            </div>
+
+            <div class="subject-card">
+                <h3>Physics</h3>
+                <p>Understand the laws of nature and the universe.</p>
+                <a href="physics.html"><button>Explore</button></a>
+            </div>
+
+            <div class="subject-card">
+                <h3>Chemistry</h3>
+                <p>Discover elements, reactions and chemical science.</p>
+                <a href="chemistry.html"><button>Explore</button></a>
+            </div>
+
+            <div class="subject-card">
+                <h3>Biology</h3>
+                <p>Learn about living organisms and life sciences.</p>
+                <a href="biology.html"><button>Explore</button></a>
+            </div>
+
+            <div class="subject-card">
+                <h3>English</h3>
+                <p>Improve your English language and communication skills.</p>
+                <a href="english.html"><button>Explore</button></a>
+            </div>
+
+            <div class="subject-card">
+                <h3>History</h3>
+                <p>Explore historical events, people and civilizations.</p>
+                <a href="history.html"><button>Explore</button></a>
+            </div>
+
+            <div class="subject-card">
+                <h3>Geography</h3>
+                <p>Discover countries, environments and our planet.</p>
+                <a href="geography.html"><button>Explore</button></a>
+            </div>
+
+            <div class="subject-card">
+                <h3>Business</h3>
+                <p>Learn business management and entrepreneurship.</p>
+                <a href="business.html"><button>Explore</button></a>
+            </div>
+
+            <div class="subject-card">
+                <h3>Accounting</h3>
+                <p>Understand financial records and accounting principles.</p>
+                <a href="accounting.html"><button>Explore</button></a>
+            </div>
+
+            <div class="subject-card">
+                <h3>Architecture</h3>
+                <p>Explore building design, architectural drawing and sustainable spaces.</p>
+                <a href="architecture.html"><button>Explore</button></a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz">
+        <h2>AI-Powered Quizzes</h2>
+
+        <p>Test your knowledge and improve your skills.</p>
+
+        <a href="quiz.html">
+            <button>Start Quiz</button>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About EduMind</h2>
+
+        <p>
+            EduMind is a global education platform designed to make
+            learning easier, smarter and more accessible for everyone.
+        </p>
+
+        <p>Our mission is Learning Without Limits!</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 EduMind. All Rights Reserved.</p>
+        <p>Learning Without Limits!</p>
+    </footer>
+
+</body>
+</html>
