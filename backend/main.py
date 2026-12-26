@@ -8,13 +8,18 @@ import time
 
 from fastapi import FastAPI, HTTPException, Response, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr, Field
 
-# -----------------------------
-# Application Setup
-# -----------------------------
 
-app = FastAPI(title="EduMind Account API")
+# =====================================
+# 1. APPLICATION SETUP
+# =====================================
+
+app = FastAPI(
+    title="EduMind Account API",
+    description="Authentication and User Statistics API",
+    version="1.0.0"
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -25,60 +30,85 @@ app.add_middleware(
         "http://localhost:5501"
     ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"]
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"]
 )
 
+
+# =====================================
+# 2. DATABASE CONFIGURATION
+# =====================================
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATABASE = os.path.join(BASE_DIR, "edumind_users.db")
+
+DATABASE = os.path.join(
+    BASE_DIR,
+    "edumind_users.db"
+)
 
 SESSION_SECRET = os.getenv("SESSION_SECRET")
 
 if not SESSION_SECRET:
-    raise RuntimeError("Please set SESSION_SECRET before starting the server.")
+    raise RuntimeError(
+        "Please set SESSION_SECRET before starting the server."
+    )
 
-# -----------------------------
-# Database Setup
-# -----------------------------
 
 def get_connection():
+
     connection = sqlite3.connect(DATABASE)
+
     connection.row_factory = sqlite3.Row
+
     return connection
 
 
 def create_database():
+
     connection = get_connection()
 
     connection.execute("""
         CREATE TABLE IF NOT EXISTS users (
+
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+
             email TEXT UNIQUE NOT NULL,
+
             password_hash TEXT NOT NULL,
+
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
         )
     """)
 
     connection.execute("""
         CREATE TABLE IF NOT EXISTS sessions (
+
             token_hash TEXT PRIMARY KEY,
+
             user_id INTEGER NOT NULL,
+
             expires_at INTEGER NOT NULL,
+
             FOREIGN KEY(user_id) REFERENCES users(id)
+
         )
     """)
 
     connection.commit()
+
     connection.close()
 
 
 create_database()
 
-# -----------------------------
-# Password Security
-# -----------------------------
+
+# =====================================
+# 3. PASSWORD SECURITY
+# =====================================
 
 def hash_password(password: str) -> str:
+
     salt = secrets.token_bytes(16)
 
     password_hash = hashlib.pbkdf2_hmac(
@@ -92,8 +122,11 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(password: str, stored_hash: str) -> bool:
+
     try:
+
         salt_hex, hash_hex = stored_hash.split(":")
+
         salt = bytes.fromhex(salt_hex)
 
         calculated_hash = hashlib.pbkdf2_hmac(
@@ -107,15 +140,21 @@ def verify_password(password: str, stored_hash: str) -> bool:
             calculated_hash.hex(),
             hash_hex
         )
+
     except (ValueError, TypeError):
+
         return False
 
 
-# -----------------------------
-# Session Security
-# -----------------------------
+# =====================================
+# 4. SESSION SECURITY
+# =====================================
+
+SESSION_DURATION = 7 * 24 * 60 * 60
+
 
 def hash_token(token: str) -> str:
+
     return hmac.new(
         SESSION_SECRET.encode("utf-8"),
         token.encode("utf-8"),
@@ -124,93 +163,141 @@ def hash_token(token: str) -> str:
 
 
 def create_session(user_id: int) -> str:
+
     token = secrets.token_urlsafe(32)
+
     token_hash = hash_token(token)
-    expires_at = int(time.time()) + (7 * 24 * 60 * 60)
+
+    expires_at = int(time.time()) + SESSION_DURATION
 
     connection = get_connection()
 
     connection.execute(
-        "INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)",
+        """
+        INSERT INTO sessions
+        (token_hash, user_id, expires_at)
+        VALUES (?, ?, ?)
+        """,
         (token_hash, user_id, expires_at)
     )
 
     connection.commit()
+
     connection.close()
 
     return token
 
 
+def set_session_cookie(response: Response, token: str):
+
+    response.set_cookie(
+        key="edumind_session",
+        value=token,
+        httponly=True,
+        secure=False,
+        samesite="lax",
+        max_age=SESSION_DURATION,
+        path="/"
+    )
+
+
 def get_current_user(request: Request):
+
     token = request.cookies.get("edumind_session")
 
     if not token:
-        raise HTTPException(status_code=401, detail="Please sign in.")
+
+        raise HTTPException(
+            status_code=401,
+            detail="Please sign in."
+        )
 
     connection = get_connection()
 
-    session = connection.execute("""
+    session = connection.execute(
+        """
         SELECT users.id, users.email
+
         FROM sessions
-        JOIN users ON users.id = sessions.user_id
+
+        JOIN users
+        ON users.id = sessions.user_id
+
         WHERE sessions.token_hash = ?
+
         AND sessions.expires_at > ?
-    """, (hash_token(token), int(time.time()))).fetchone()
+        """,
+        (hash_token(token), int(time.time()))
+    ).fetchone()
 
     connection.close()
 
     if not session:
-        raise HTTPException(status_code=401, detail="Session expired.")
+
+        raise HTTPException(
+            status_code=401,
+            detail="Session expired. Please sign in again."
+        )
 
     return session
 
 
-# -----------------------------
-# Request Models
-# -----------------------------
+# =====================================
+# 5. REQUEST MODELS
+# =====================================
 
 class RegisterData(BaseModel):
-    email: str
-    password: str
+
+    email: EmailStr
+
+    password: str = Field(
+        min_length=8,
+        max_length=128
+    )
 
 
 class LoginData(BaseModel):
-    email: str
-    password: str
+
+    email: EmailStr
+
+    password: str = Field(
+        min_length=1,
+        max_length=128
+    )
 
 
-# -----------------------------
-# Register
-# -----------------------------
+# =====================================
+# 6. USER REGISTRATION
+# =====================================
 
 @app.post("/auth/register")
 def register(data: RegisterData, response: Response):
 
-    email = data.email.strip().lower()
+    email = str(data.email).strip().lower()
+
     password = data.password
-
-    if len(email) > 254 or "@" not in email:
-        raise HTTPException(status_code=400, detail="Invalid email address.")
-
-    if len(password) < 8 or len(password) > 128:
-        raise HTTPException(
-            status_code=400,
-            detail="Password must contain 8 to 128 characters."
-        )
 
     connection = get_connection()
 
     try:
+
         cursor = connection.execute(
-            "INSERT INTO users (email, password_hash) VALUES (?, ?)",
+            """
+            INSERT INTO users
+            (email, password_hash)
+            VALUES (?, ?)
+            """,
             (email, hash_password(password))
         )
 
         user_id = cursor.lastrowid
+
         connection.commit()
 
     except sqlite3.IntegrityError:
+
         connection.close()
+
         raise HTTPException(
             status_code=409,
             detail="An account with this email already exists."
@@ -220,15 +307,7 @@ def register(data: RegisterData, response: Response):
 
     token = create_session(user_id)
 
-    response.set_cookie(
-        key="edumind_session",
-        value=token,
-        httponly=True,
-        secure=False,
-        samesite="lax",
-        max_age=7 * 24 * 60 * 60,
-        path="/"
-    )
+    set_session_cookie(response, token)
 
     return {
         "message": "Account created successfully.",
@@ -236,14 +315,14 @@ def register(data: RegisterData, response: Response):
     }
 
 
-# -----------------------------
-# Login
-# -----------------------------
+# =====================================
+# 7. USER LOGIN
+# =====================================
 
 @app.post("/auth/login")
 def login(data: LoginData, response: Response):
 
-    email = data.email.strip().lower()
+    email = str(data.email).strip().lower()
 
     connection = get_connection()
 
@@ -258,6 +337,7 @@ def login(data: LoginData, response: Response):
         data.password,
         user["password_hash"]
     ):
+
         raise HTTPException(
             status_code=401,
             detail="Incorrect email or password."
@@ -265,15 +345,7 @@ def login(data: LoginData, response: Response):
 
     token = create_session(user["id"])
 
-    response.set_cookie(
-        key="edumind_session",
-        value=token,
-        httponly=True,
-        secure=False,
-        samesite="lax",
-        max_age=7 * 24 * 60 * 60,
-        path="/"
-    )
+    set_session_cookie(response, token)
 
     return {
         "message": "Login successful.",
@@ -281,9 +353,9 @@ def login(data: LoginData, response: Response):
     }
 
 
-# -----------------------------
-# Check Login
-# -----------------------------
+# =====================================
+# 8. CHECK CURRENT USER
+# =====================================
 
 @app.get("/auth/me")
 def check_login(request: Request):
@@ -296,9 +368,9 @@ def check_login(request: Request):
     }
 
 
-# -----------------------------
-# Logout
-# -----------------------------
+# =====================================
+# 9. USER LOGOUT
+# =====================================
 
 @app.post("/auth/logout")
 def logout(request: Request, response: Response):
@@ -306,6 +378,7 @@ def logout(request: Request, response: Response):
     token = request.cookies.get("edumind_session")
 
     if token:
+
         connection = get_connection()
 
         connection.execute(
@@ -314,6 +387,7 @@ def logout(request: Request, response: Response):
         )
 
         connection.commit()
+
         connection.close()
 
     response.delete_cookie(
@@ -324,15 +398,72 @@ def logout(request: Request, response: Response):
         samesite="lax"
     )
 
-    return {"message": "Signed out successfully."}
+    return {
+        "message": "Signed out successfully."
+    }
 
 
-# -----------------------------
-# Home Test
-# -----------------------------
+# =====================================
+# 10. USER COUNT
+# =====================================
+
+@app.get("/stats/users")
+def get_user_count():
+
+    connection = get_connection()
+
+    result = connection.execute(
+        "SELECT COUNT(*) AS total_users FROM users"
+    ).fetchone()
+
+    connection.close()
+
+    return {
+        "total_users": result["total_users"],
+        "message": "EduMind user statistics"
+    }
+
+
+# =====================================
+# 11. USER STATISTICS
+# =====================================
+
+@app.get("/stats")
+def get_statistics():
+
+    connection = get_connection()
+
+    total_users = connection.execute(
+        "SELECT COUNT(*) FROM users"
+    ).fetchone()[0]
+
+    total_sessions = connection.execute(
+        """
+        SELECT COUNT(*)
+        FROM sessions
+        WHERE expires_at > ?
+        """,
+        (int(time.time()),)
+    ).fetchone()[0]
+
+    connection.close()
+
+    return {
+        "platform": "EduMind",
+        "total_users": total_users,
+        "active_sessions": total_sessions,
+        "status": "running"
+    }
+
+
+# =====================================
+# 12. HOME TEST
+# =====================================
 
 @app.get("/")
 def home():
+
     return {
-        "message": "EduMind Account Backend is running!"
+        "message": "EduMind Account Backend is running!",
+        "status": "success"
     }
