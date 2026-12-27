@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMind | Admin Dashboard</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #172b4d;
+        }
+
+        header {
+            background: #142b45;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px #0000000c;
+        }
+
+        .number {
+            font-size: 34px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        button {
+            background: #2457dc;
+            color: white;
+            border: 0;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 25px;
+            color: #52627a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>EduMind Admin</h2>
+        <button id="logoutBtn">Sign Out</button>
+    </header>
+
+    <main>
+        <h1>Admin Dashboard</h1>
+        <p>Welcome to your EduMind platform overview.</p>
+
+        <section class="cards">
+            <div class="card">
+                <h3>Registered Users</h3>
+                <div class="number" id="totalUsers">--</div>
+            </div>
+
+            <div class="card">
+                <h3>Active Sessions</h3>
+                <div class="number" id="activeSessions">--</div>
+            </div>
+
+            <div class="card">
+                <h3>Platform Status</h3>
+                <div class="number" id="platformStatus">--</div>
+            </div>
+        </section>
+
+        <p id="message">Loading dashboard...</p>
+    </main>
+
+    <script>
+        const API = "https://edumind-is4g.onrender.com";
+
+        async function loadDashboard() {
+            const message = document.getElementById("message");
+
+            try {
+                const response = await fetch(`${API}/stats`, {
+                    credentials: "include"
+                });
+
+                if (response.status === 401 || response.status === 403) {
+                    message.textContent = "Admin access required. Please sign in with your admin account.";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("Could not load statistics.");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("totalUsers").textContent = data.total_users;
+                document.getElementById("activeSessions").textContent = data.active_sessions;
+                document.getElementById("platformStatus").textContent = data.status;
+
+                message.textContent = "Dashboard data loaded successfully.";
+            } catch (error) {
+                message.textContent = "Unable to connect to the backend. Please try again.";
+            }
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            await fetch(`${API}/auth/logout`, {
+                method: "POST",
+                credentials: "include"
+            });
+
+            window.location.href = "auth.html";
+        });
+
+        loadDashboard();
+    </script>
+</body>
+</html>
