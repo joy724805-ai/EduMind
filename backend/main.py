@@ -162,7 +162,7 @@ def set_session_cookie(response: Response, token: str):
         value=token,
         httponly=True,
         secure=os.getenv("COOKIE_SECURE", "false").lower() == "true",
-        samesite="lax",
+        samesite="none",
         max_age=SESSION_DURATION,
         path="/"
     )
@@ -336,7 +336,7 @@ def logout(request: Request, response: Response):
         path="/",
         httponly=True,
         secure=os.getenv("COOKIE_SECURE", "false").lower() == "true",
-        samesite="lax"
+        samesite="none"
     )
 
     return {
