@@ -19,8 +19,8 @@ from pydantic import BaseModel, EmailStr, Field
 
 app = FastAPI(
     title="EduMind Account API",
-    description="Authentication and User Statistics API",
-    version="2.1.0"
+    description="Authentication and Admin Statistics API",
+    version="2.2.0"
 )
 
 app.add_middleware(
@@ -44,6 +44,7 @@ app.add_middleware(
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 SESSION_SECRET = os.getenv("SESSION_SECRET")
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "").strip().lower()
 
 if not DATABASE_URL:
     raise RuntimeError("DATABASE_URL is not configured.")
@@ -198,7 +199,29 @@ def get_current_user(request: Request):
 
 
 # =====================================
-# 5. REQUEST MODELS
+# 5. ADMIN SECURITY
+# =====================================
+
+def require_admin(request: Request):
+    user = get_current_user(request)
+
+    if not ADMIN_EMAIL:
+        raise HTTPException(
+            status_code=503,
+            detail="Admin email is not configured."
+        )
+
+    if user["email"].strip().lower() != ADMIN_EMAIL:
+        raise HTTPException(
+            status_code=403,
+            detail="Admin access denied."
+        )
+
+    return user
+
+
+# =====================================
+# 6. REQUEST MODELS
 # =====================================
 
 class RegisterData(BaseModel):
@@ -212,7 +235,7 @@ class LoginData(BaseModel):
 
 
 # =====================================
-# 6. USER REGISTRATION
+# 7. USER REGISTRATION
 # =====================================
 
 @app.post("/auth/register")
@@ -248,7 +271,7 @@ def register(data: RegisterData, response: Response):
 
 
 # =====================================
-# 7. USER LOGIN
+# 8. USER LOGIN
 # =====================================
 
 @app.post("/auth/login")
@@ -280,7 +303,7 @@ def login(data: LoginData, response: Response):
 
 
 # =====================================
-# 8. CHECK CURRENT USER
+# 9. CHECK CURRENT USER
 # =====================================
 
 @app.get("/auth/me")
@@ -294,7 +317,7 @@ def check_login(request: Request):
 
 
 # =====================================
-# 9. USER LOGOUT
+# 10. USER LOGOUT
 # =====================================
 
 @app.post("/auth/logout")
@@ -322,11 +345,13 @@ def logout(request: Request, response: Response):
 
 
 # =====================================
-# 10. USER COUNT
+# 11. ADMIN-ONLY USER COUNT
 # =====================================
 
 @app.get("/stats/users")
-def get_user_count():
+def get_user_count(request: Request):
+    require_admin(request)
+
     with get_connection() as connection:
         result = connection.execute(
             "SELECT COUNT(*) AS total_users FROM users"
@@ -339,11 +364,13 @@ def get_user_count():
 
 
 # =====================================
-# 11. USER STATISTICS
+# 12. ADMIN-ONLY USER STATISTICS
 # =====================================
 
 @app.get("/stats")
-def get_statistics():
+def get_statistics(request: Request):
+    require_admin(request)
+
     with get_connection() as connection:
         total_users = connection.execute(
             "SELECT COUNT(*) AS total FROM users"
@@ -367,7 +394,7 @@ def get_statistics():
 
 
 # =====================================
-# 12. HOME TEST
+# 13. HOME TEST
 # =====================================
 
 @app.get("/")

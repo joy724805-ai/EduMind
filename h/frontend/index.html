@@ -7,9 +7,7 @@
     <title>EduMind | Global Education Platform</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -30,9 +28,7 @@
             gap: 15px;
         }
 
-        header h1 {
-            margin: 0;
-        }
+        header h1 { margin: 0; }
 
         nav {
             display: flex;
@@ -46,9 +42,7 @@
             text-decoration: none;
         }
 
-        nav a:hover {
-            color: #7dd3fc;
-        }
+        nav a:hover { color: #7dd3fc; }
 
         .auth-buttons {
             display: flex;
@@ -80,8 +74,27 @@
             border: 1px solid #2563eb;
         }
 
-        .sign-up:hover {
-            background-color: #1d4ed8;
+        .sign-up:hover { background-color: #1d4ed8; }
+
+        #accountInfo {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        #userEmail {
+            color: #7dd3fc;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            cursor: pointer;
         }
 
         .hero {
@@ -95,9 +108,7 @@
             color: #102a43;
         }
 
-        .hero p {
-            font-size: 18px;
-        }
+        .hero p { font-size: 18px; }
 
         section {
             padding: 45px 8%;
@@ -119,13 +130,9 @@
             transition: 0.3s;
         }
 
-        .subject-card:hover {
-            transform: translateY(-5px);
-        }
+        .subject-card:hover { transform: translateY(-5px); }
 
-        .subject-card h3 {
-            color: #102a43;
-        }
+        .subject-card h3 { color: #102a43; }
 
         button {
             background-color: #2563eb;
@@ -136,27 +143,25 @@
             cursor: pointer;
         }
 
-        button:hover {
-            background-color: #1d4ed8;
-        }
+        button:hover { background-color: #1d4ed8; }
 
-        a {
-            text-decoration: none;
-        }
+        a { text-decoration: none; }
 
-        #quiz {
-            background-color: #e0f2fe;
-        }
+        #quiz { background-color: #e0f2fe; }
 
-        #about {
-            background-color: white;
-        }
+        #about { background-color: white; }
 
         footer {
             background-color: #102a43;
             color: white;
             text-align: center;
             padding: 20px;
+        }
+
+        #statusMessage {
+            text-align: center;
+            color: #dc2626;
+            padding: 8px;
         }
 
         @media (max-width: 700px) {
@@ -170,155 +175,200 @@
                 gap: 12px;
             }
 
-            .auth-buttons {
-                justify-content: center;
-            }
+            .auth-buttons { justify-content: center; }
 
-            .hero h2 {
-                font-size: 28px;
-            }
+            .hero h2 { font-size: 28px; }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Header -->
-    <header>
-        <h1>EduMind</h1>
+<header>
+    <h1>EduMind</h1>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#subjects">Subjects</a>
-            <a href="#quiz">Quiz</a>
-            <a href="#about">About</a>
-        </nav>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#about">About</a>
+    </nav>
 
-        <!-- Account Buttons -->
-        <div class="auth-buttons">
-            <a href="auth.html" class="sign-in">Sign In</a>
-            <a href="auth.html" class="sign-up">Sign Up</a>
+    <div class="auth-buttons" id="authButtons">
+        <a href="auth.html" class="sign-in">Sign In</a>
+        <a href="auth.html" class="sign-up">Sign Up</a>
+    </div>
+
+    <div id="accountInfo">
+        <span id="userEmail"></span>
+        <button class="logout-btn" id="logoutBtn">Sign Out</button>
+    </div>
+</header>
+
+<div id="statusMessage" role="status"></div>
+
+<section class="hero" id="home">
+    <h2>Welcome to EduMind</h2>
+    <p>Your Global AI Education Platform</p>
+    <p>Learn Anything, Anywhere, Anytime.</p>
+
+    <button onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">
+        Start Learning
+    </button>
+</section>
+
+<section id="subjects">
+    <h2>Explore Subjects</h2>
+    <p>Discover knowledge and improve your skills with EduMind.</p>
+
+    <div class="subjects-container">
+
+        <div class="subject-card">
+            <h3>Mathematics</h3>
+            <p>Learn mathematics, algebra and problem-solving.</p>
+            <a href="mathematics.html"><button>Explore</button></a>
         </div>
-    </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <h2>Welcome to EduMind</h2>
-
-        <p>Your Global AI Education Platform</p>
-
-        <p>Learn Anything, Anywhere, Anytime.</p>
-
-        <button onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">
-            Start Learning
-        </button>
-    </section>
-
-    <!-- Subjects Section -->
-    <section id="subjects">
-        <h2>Explore Subjects</h2>
-
-        <p>Discover knowledge and improve your skills with EduMind.</p>
-
-        <div class="subjects-container">
-
-            <div class="subject-card">
-                <h3>Mathematics</h3>
-                <p>Learn mathematics, algebra and problem-solving.</p>
-                <a href="mathematics.html"><button>Explore</button></a>
-            </div>
-
-            <div class="subject-card">
-                <h3>Computer Science</h3>
-                <p>Explore programming, technology and computing.</p>
-                <a href="computer-science.html"><button>Explore</button></a>
-            </div>
-
-            <div class="subject-card">
-                <h3>Physics</h3>
-                <p>Understand the laws of nature and the universe.</p>
-                <a href="physics.html"><button>Explore</button></a>
-            </div>
-
-            <div class="subject-card">
-                <h3>Chemistry</h3>
-                <p>Discover elements, reactions and chemical science.</p>
-                <a href="chemistry.html"><button>Explore</button></a>
-            </div>
-
-            <div class="subject-card">
-                <h3>Biology</h3>
-                <p>Learn about living organisms and life sciences.</p>
-                <a href="biology.html"><button>Explore</button></a>
-            </div>
-
-            <div class="subject-card">
-                <h3>English</h3>
-                <p>Improve your English language and communication skills.</p>
-                <a href="english.html"><button>Explore</button></a>
-            </div>
-
-            <div class="subject-card">
-                <h3>History</h3>
-                <p>Explore historical events, people and civilizations.</p>
-                <a href="history.html"><button>Explore</button></a>
-            </div>
-
-            <div class="subject-card">
-                <h3>Geography</h3>
-                <p>Discover countries, environments and our planet.</p>
-                <a href="geography.html"><button>Explore</button></a>
-            </div>
-
-            <div class="subject-card">
-                <h3>Business</h3>
-                <p>Learn business management and entrepreneurship.</p>
-                <a href="business.html"><button>Explore</button></a>
-            </div>
-
-            <div class="subject-card">
-                <h3>Accounting</h3>
-                <p>Understand financial records and accounting principles.</p>
-                <a href="accounting.html"><button>Explore</button></a>
-            </div>
-
-            <div class="subject-card">
-                <h3>Architecture</h3>
-                <p>Explore building design, architectural drawing and sustainable spaces.</p>
-                <a href="architecture.html"><button>Explore</button></a>
-            </div>
-
+        <div class="subject-card">
+            <h3>Computer Science</h3>
+            <p>Explore programming, technology and computing.</p>
+            <a href="computer-science.html"><button>Explore</button></a>
         </div>
-    </section>
 
-    <!-- Quiz Section -->
-    <section id="quiz">
-        <h2>AI-Powered Quizzes</h2>
+        <div class="subject-card">
+            <h3>Physics</h3>
+            <p>Understand the laws of nature and the universe.</p>
+            <a href="Physics.html"><button>Explore</button></a>
+        </div>
 
-        <p>Test your knowledge and improve your skills.</p>
+        <div class="subject-card">
+            <h3>Chemistry</h3>
+            <p>Discover elements, reactions and chemical science.</p>
+            <a href="chemistry.html"><button>Explore</button></a>
+        </div>
 
-        <a href="quiz.html">
-            <button>Start Quiz</button>
-        </a>
-    </section>
+        <div class="subject-card">
+            <h3>Biology</h3>
+            <p>Learn about living organisms and life sciences.</p>
+            <a href="biology.html"><button>Explore</button></a>
+        </div>
 
-    <!-- About Section -->
-    <section id="about">
-        <h2>About EduMind</h2>
+        <div class="subject-card">
+            <h3>English</h3>
+            <p>Improve your English language and communication skills.</p>
+            <a href="english.html"><button>Explore</button></a>
+        </div>
 
-        <p>
-            EduMind is a global education platform designed to make
-            learning easier, smarter and more accessible for everyone.
-        </p>
+        <div class="subject-card">
+            <h3>History</h3>
+            <p>Explore historical events, people and civilizations.</p>
+            <a href="history.html"><button>Explore</button></a>
+        </div>
 
-        <p>Our mission is Learning Without Limits!</p>
-    </section>
+        <div class="subject-card">
+            <h3>Geography</h3>
+            <p>Discover countries, environments and our planet.</p>
+            <a href="geography.html"><button>Explore</button></a>
+        </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 EduMind. All Rights Reserved.</p>
-        <p>Learning Without Limits!</p>
-    </footer>
+        <div class="subject-card">
+            <h3>Business</h3>
+            <p>Learn business management and entrepreneurship.</p>
+            <a href="business.html"><button>Explore</button></a>
+        </div>
+
+        <div class="subject-card">
+            <h3>Accounting</h3>
+            <p>Understand financial records and accounting principles.</p>
+            <a href="accounting.html"><button>Explore</button></a>
+        </div>
+
+        <div class="subject-card">
+            <h3>Architecture</h3>
+            <p>Explore building design and sustainable spaces.</p>
+            <a href="architecture.html"><button>Explore</button></a>
+        </div>
+
+    </div>
+</section>
+
+<section id="quiz">
+    <h2>AI-Powered Quizzes</h2>
+    <p>Test your knowledge and improve your skills.</p>
+    <a href="quiz.html"><button>Start Quiz</button></a>
+</section>
+
+<section id="about">
+    <h2>About EduMind</h2>
+    <p>
+        EduMind is a global education platform designed to make
+        learning easier, smarter and more accessible for everyone.
+    </p>
+    <p>Our mission is Learning Without Limits!</p>
+</section>
+
+<footer>
+    <p>&copy; 2026 EduMind. All Rights Reserved.</p>
+    <p>Learning Without Limits!</p>
+</footer>
+
+<script>
+    const API_BASE = "https://edumind-is4g.onrender.com";
+
+    async function checkUserSession() {
+        const authButtons = document.getElementById("authButtons");
+        const accountInfo = document.getElementById("accountInfo");
+        const userEmail = document.getElementById("userEmail");
+
+        try {
+            const response = await fetch(`${API_BASE}/auth/me`, {
+                method: "GET",
+                credentials: "include"
+            });
+
+            if (!response.ok) {
+                authButtons.style.display = "flex";
+                accountInfo.style.display = "none";
+                return;
+            }
+
+            const data = await response.json();
+
+            authButtons.style.display = "none";
+            accountInfo.style.display = "flex";
+            userEmail.textContent = data.email;
+
+        } catch (error) {
+            authButtons.style.display = "flex";
+            accountInfo.style.display = "none";
+            document.getElementById("statusMessage").textContent =
+                "Unable to connect to EduMind account service.";
+        }
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+        try {
+            const response = await fetch(`${API_BASE}/auth/logout`, {
+                method: "POST",
+                credentials: "include"
+            });
+
+            if (!response.ok) {
+                throw new Error("Logout failed.");
+            }
+
+            await checkUserSession();
+            document.getElementById("statusMessage").textContent =
+                "You have signed out successfully.";
+
+        } catch (error) {
+            document.getElementById("statusMessage").textContent =
+                "Unable to sign out. Please try again.";
+        }
+    });
+
+    checkUserSession();
+</script>
 
 </body>
 </html>
