@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -313,7 +313,6 @@
 </footer>
 
 <script>
-    // Correct EduXpect Backend URL
     const API_BASE = "https://edumind-is4g.onrender.com";
 
     async function checkUserSession() {
@@ -342,6 +341,7 @@
         } catch (error) {
             authButtons.style.display = "flex";
             accountInfo.style.display = "none";
+
             document.getElementById("statusMessage").textContent =
                 "Unable to connect to EduXpect account service.";
         }
@@ -359,6 +359,7 @@
             }
 
             await checkUserSession();
+
             document.getElementById("statusMessage").textContent =
                 "You have signed out successfully.";
 
@@ -373,4 +374,3 @@
 
 </body>
 </html>
-```
