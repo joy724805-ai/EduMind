@@ -18,9 +18,9 @@ from pydantic import BaseModel, EmailStr, Field
 # =====================================
 
 app = FastAPI(
-    title="EduMind Account API",
-    description="Authentication and Admin Statistics API",
-    version="2.2.0"
+    title="EduXpect Account API",
+    description="EduXpect Authentication and Admin Statistics API",
+    version="2.3.0"
 )
 
 app.add_middleware(
@@ -359,7 +359,7 @@ def get_user_count(request: Request):
 
     return {
         "total_users": result["total_users"],
-        "message": "EduMind user statistics"
+        "message": "EduXpect user statistics"
     }
 
 
@@ -386,7 +386,7 @@ def get_statistics(request: Request):
         ).fetchone()["total"]
 
     return {
-        "platform": "EduMind",
+        "platform": "EduXpect",
         "total_users": total_users,
         "active_sessions": total_sessions,
         "status": "running"
@@ -400,6 +400,6 @@ def get_statistics(request: Request):
 @app.get("/")
 def home():
     return {
-        "message": "EduMind Account Backend is running!",
+        "message": "EduXpect Account Backend is running!",
         "status": "success"
     }

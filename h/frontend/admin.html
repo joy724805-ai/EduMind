@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduMind | Admin Dashboard</title>
+    <title>EduXpect | Admin Dashboard</title>
+
     <style>
         * { box-sizing: border-box; }
 
@@ -64,17 +65,20 @@
         }
     </style>
 </head>
+
 <body>
+
     <header>
-        <h2>EduMind Admin</h2>
+        <h2>EduXpect Admin</h2>
         <button id="logoutBtn">Sign Out</button>
     </header>
 
     <main>
-        <h1>Admin Dashboard</h1>
-        <p>Welcome to your EduMind platform overview.</p>
+        <h1>EduXpect Admin Dashboard</h1>
+        <p>Welcome to your EduXpect platform overview.</p>
 
         <section class="cards">
+
             <div class="card">
                 <h3>Registered Users</h3>
                 <div class="number" id="totalUsers">--</div>
@@ -89,13 +93,15 @@
                 <h3>Platform Status</h3>
                 <div class="number" id="platformStatus">--</div>
             </div>
+
         </section>
 
-        <p id="message">Loading dashboard...</p>
+        <p id="message">Loading EduXpect dashboard...</p>
     </main>
 
     <script>
-        const API = "https://edumind-is4g.onrender.com";
+        // EduXpect Backend API
+        const API = "https://EduXpect-is4g.onrender.com";
 
         async function loadDashboard() {
             const message = document.getElementById("message");
@@ -106,7 +112,8 @@
                 });
 
                 if (response.status === 401 || response.status === 403) {
-                    message.textContent = "Admin access required. Please sign in with your admin account.";
+                    message.textContent =
+                        "Admin access required. Please sign in with your admin account.";
                     return;
                 }
 
@@ -116,13 +123,21 @@
 
                 const data = await response.json();
 
-                document.getElementById("totalUsers").textContent = data.total_users;
-                document.getElementById("activeSessions").textContent = data.active_sessions;
-                document.getElementById("platformStatus").textContent = data.status;
+                document.getElementById("totalUsers").textContent =
+                    data.total_users;
 
-                message.textContent = "Dashboard data loaded successfully.";
+                document.getElementById("activeSessions").textContent =
+                    data.active_sessions;
+
+                document.getElementById("platformStatus").textContent =
+                    data.status;
+
+                message.textContent =
+                    "EduXpect dashboard data loaded successfully.";
+
             } catch (error) {
-                message.textContent = "Unable to connect to the backend. Please try again.";
+                message.textContent =
+                    "Unable to connect to the backend. Please try again.";
             }
         }
 
@@ -137,5 +152,6 @@
 
         loadDashboard();
     </script>
+
 </body>
 </html>
