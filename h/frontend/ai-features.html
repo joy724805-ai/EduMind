@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduXpect | AI Features</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f6ff;
+    color: #17143c;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: white;
+    padding: 28px 18px;
+    border-right: 1px solid #e7e3f5;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #5226d9;
+    margin-bottom: 35px;
+}
+
+.nav a {
+    display: block;
+    padding: 15px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: #29264a;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #6238e8;
+    color: white;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.search {
+    width: 65%;
+    max-width: 600px;
+    padding: 14px 18px;
+    border: 1px solid #ddd6f7;
+    border-radius: 14px;
+    font-size: 15px;
+}
+
+.hero {
+    background: linear-gradient(110deg, #25105f, #5422c8, #24105e);
+    color: white;
+    padding: 42px;
+    border-radius: 22px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.hero .features {
+    margin-top: 22px;
+    font-size: 15px;
+    word-spacing: 12px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    font-size: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    padding: 25px;
+    border-radius: 20px;
+    min-height: 235px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.card button {
+    margin-top: auto;
+    background: #6238e8;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #4320b8;
+}
+
+.purple { background: #eee7ff; }
+.blue { background: #e3f0ff; }
+.green { background: #e3f8ed; }
+.orange { background: #fff1df; }
+.pink { background: #fde7f4; }
+.cyan { background: #e0f8fc; }
+
+@media (max-width: 1100px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .nav a {
+        white-space: nowrap;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .search {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">📖 EduXpect</div>
+
+        <nav class="nav">
+            <a href="index.html">⌂ Home</a>
+            <a href="index.html">▣ Courses</a>
+            <a href="ai-features.html" class="active">✦ AI Features</a>
+            <a href="quiz.html">☑ Practice & Quiz</a>
+            <a href="index.html">▤ Study Resources</a>
+            <a href="index.html">▥ My Progress</a>
+            <a href="auth.html">♙ My Account</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+
+        <div class="topbar">
+            <input class="search" type="search"
+                placeholder="🔍 Search courses, topics or AI tools...">
+            <strong>Welcome to EduXpect 👋</strong>
+        </div>
+
+        <section class="hero">
+            <h1>✨ AI Learning Suite</h1>
+            <p>Your smart study companion powered by AI.</p>
+            <p>Learn • Create • Practice • Get Feedback</p>
+            <div class="features">
+                ✓ Learn &nbsp; ✓ Create &nbsp; ✓ Practice &nbsp; ✓ Improve
+            </div>
+        </section>
+
+        <div class="section-title">
+            <h2>Explore AI Features</h2>
+            <strong>All Tools →</strong>
+        </div>
+
+        <section class="grid">
+
+            <div class="card purple">
+                <div class="icon">💬</div>
+                <h3>AI Tutor</h3>
+                <p>Ask questions and get step-by-step explanations for any subject.</p>
+                <button onclick="comingSoon('AI Tutor')">Try Now →</button>
+            </div>
+
+            <div class="card blue">
+                <div class="icon">📄</div>
+                <h3>AI Notes Generator</h3>
+                <p>Turn your lectures, PDFs or topics into structured notes.</p>
+                <button onclick="comingSoon('AI Notes Generator')">Try Now →</button>
+            </div>
+
+            <div class="card green">
+                <div class="icon">☑️</div>
+                <h3>AI Quiz Maker</h3>
+                <p>Create quizzes from any topic to test your knowledge.</p>
+                <button onclick="comingSoon('AI Quiz Maker')">Try Now →</button>
+            </div>
+
+            <div class="card orange">
+                <div class="icon">📝</div>
+                <h3>AI Assignment Helper</h3>
+                <p>Get ideas, outlines and guidance for your assignments.</p>
+                <button onclick="comingSoon('AI Assignment Helper')">Try Now →</button>
+            </div>
+
+            <div class="card pink">
+                <div class="icon">🖼️</div>
+                <h3>AI Image to Design</h3>
+                <p>Upload an image and explore 2D drawings and 3D design generation.</p>
+                <button onclick="comingSoon('AI Image to Design')">Try Now →</button>
+            </div>
+
+            <div class="card purple">
+                <div class="icon">💻</div>
+                <h3>AI Code Assistant</h3>
+                <p>Write, explain and debug Java, Python and other code.</p>
+                <button onclick="comingSoon('AI Code Assistant')">Try Now →</button>
+            </div>
+
+            <div class="card cyan">
+                <div class="icon">📚</div>
+                <h3>AI Summarizer</h3>
+                <p>Summarize long articles, PDFs and study materials.</p>
+                <button onclick="comingSoon('AI Summarizer')">Try Now →</button>
+            </div>
+
+            <div class="card pink">
+                <div class="icon">📊</div>
+                <h3>AI Study Planner</h3>
+                <p>Create a personalized study plan and organize your learning.</p>
+                <button onclick="comingSoon('AI Study Planner')">Try Now →</button>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+function comingSoon(feature) {
+    alert(feature + " will be available soon!");
+}
+</script>
+
+</body>
+</html>
