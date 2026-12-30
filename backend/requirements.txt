@@ -1,6 +1,7 @@
-
 fastapi
 uvicorn[standard]
 python-multipart
 email-validator
 psycopg[binary]
+google-genai
+python-dotenv

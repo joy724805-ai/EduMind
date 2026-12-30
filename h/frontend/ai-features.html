@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EduXpect | AI Features</title>
+<title>EduXpect | AI Learning Suite</title>
 
 <style>
 * {
@@ -99,7 +99,6 @@ body {
 .hero .features {
     margin-top: 22px;
     font-size: 15px;
-    word-spacing: 12px;
 }
 
 .section-title {
@@ -144,7 +143,8 @@ body {
     margin-bottom: 20px;
 }
 
-.card button {
+.card button,
+.action-button {
     margin-top: auto;
     background: #6238e8;
     color: white;
@@ -155,8 +155,15 @@ body {
     cursor: pointer;
 }
 
-.card button:hover {
+.card button:hover,
+.action-button:hover {
     background: #4320b8;
+}
+
+.card button:disabled,
+.action-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .purple { background: #eee7ff; }
@@ -165,6 +172,88 @@ body {
 .orange { background: #fff1df; }
 .pink { background: #fde7f4; }
 .cyan { background: #e0f8fc; }
+
+/* AI Tutor */
+
+.tutor-panel {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 20px;
+    border: 1px solid #e7e3f5;
+    box-shadow: 0 5px 25px rgba(40,20,90,0.06);
+}
+
+.tutor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tutor-header h2 {
+    color: #5226d9;
+}
+
+.close-button {
+    background: #eee7ff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.chat-messages {
+    height: 350px;
+    overflow-y: auto;
+    background: #f7f6ff;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.chat-message {
+    padding: 13px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user-message {
+    background: #e3f0ff;
+}
+
+.ai-message {
+    background: #eee7ff;
+}
+
+.chat-input {
+    width: 100%;
+    min-height: 90px;
+    padding: 15px;
+    border: 1px solid #ddd6f7;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+    margin-bottom: 12px;
+}
+
+.tutor-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.status {
+    color: #666;
+    font-size: 13px;
+    margin-top: 12px;
+}
 
 @media (max-width: 1100px) {
     .grid {
@@ -261,7 +350,7 @@ body {
                 <div class="icon">💬</div>
                 <h3>AI Tutor</h3>
                 <p>Ask questions and get step-by-step explanations for any subject.</p>
-                <button onclick="comingSoon('AI Tutor')">Try Now →</button>
+                <button onclick="openAITutor()">Try Now →</button>
             </div>
 
             <div class="card blue">
@@ -315,13 +404,198 @@ body {
 
         </section>
 
+        <!-- AI TUTOR CHAT PANEL -->
+
+        <section class="tutor-panel" id="aiTutorPanel">
+
+            <div class="tutor-header">
+                <h2>💬 EduXpect AI Tutor</h2>
+                <button class="close-button" onclick="closeAITutor()">Close ✕</button>
+            </div>
+
+            <p style="margin-bottom:15px;">
+                Ask your questions in Bangla or English. Your AI Tutor is ready to help!
+            </p>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message ai-message">
+                    <strong>EduXpect AI Tutor</strong><br>
+                    Hello! 👋 What would you like to learn today?
+                </div>
+            </div>
+
+            <textarea
+                class="chat-input"
+                id="aiQuestion"
+                placeholder="Write your question here..."></textarea>
+
+            <div class="tutor-actions">
+                <button class="action-button" id="sendAIButton"
+                    onclick="sendAIQuestion()">
+                    Send Question →
+                </button>
+
+                <button class="close-button" onclick="clearChat()">
+                    Clear Chat
+                </button>
+            </div>
+
+            <p class="status" id="aiStatus">
+                Ready to help you learn.
+            </p>
+
+        </section>
+
     </main>
 </div>
 
 <script>
+
+// EduXpect Backend API
+const API_BASE = "https://edumind-is4g.onrender.com";
+
+let aiHistory = [];
+
+function openAITutor() {
+    const panel = document.getElementById("aiTutorPanel");
+    panel.style.display = "block";
+    panel.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("aiQuestion").focus();
+}
+
+function closeAITutor() {
+    document.getElementById("aiTutorPanel").style.display = "none";
+}
+
+function addMessage(role, text) {
+    const messages = document.getElementById("chatMessages");
+
+    const box = document.createElement("div");
+    box.className = "chat-message " +
+        (role === "user" ? "user-message" : "ai-message");
+
+    const heading = document.createElement("strong");
+    heading.textContent = role === "user"
+        ? "You"
+        : "EduXpect AI Tutor";
+
+    const content = document.createElement("div");
+    content.textContent = text;
+
+    box.appendChild(heading);
+    box.appendChild(content);
+    messages.appendChild(box);
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+async function sendAIQuestion() {
+    const input = document.getElementById("aiQuestion");
+    const button = document.getElementById("sendAIButton");
+    const status = document.getElementById("aiStatus");
+
+    const question = input.value.trim();
+
+    if (!question) {
+        alert("Please write your question first.");
+        return;
+    }
+
+    addMessage("user", question);
+    input.value = "";
+
+    button.disabled = true;
+    button.textContent = "Thinking...";
+    status.textContent = "AI Tutor is preparing your answer...";
+
+    try {
+        const response = await fetch(`${API_BASE}/api/ai/chat`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                message: question,
+                history: aiHistory
+            })
+        });
+
+        let data;
+
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error("Backend returned an invalid response.");
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                typeof data.detail === "string"
+                    ? data.detail
+                    : "AI request failed. Please try again."
+            );
+        }
+
+        const answer =
+            data.answer ||
+            data.response ||
+            data.reply ||
+            data.message;
+
+        if (!answer) {
+            throw new Error("No AI answer was received.");
+        }
+
+        aiHistory.push(
+            { role: "user", content: question },
+            { role: "assistant", content: answer }
+        );
+
+        addMessage("assistant", answer);
+        status.textContent = "Answer received successfully.";
+
+    } catch (error) {
+        addMessage(
+            "assistant",
+            "Sorry, I couldn't get an answer. " + error.message
+        );
+
+        status.textContent = "Connection problem. Please try again.";
+        console.error("AI Tutor Error:", error);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Send Question →";
+    }
+}
+
+function clearChat() {
+    aiHistory = [];
+
+    document.getElementById("chatMessages").innerHTML = `
+        <div class="chat-message ai-message">
+            <strong>EduXpect AI Tutor</strong><br>
+            Hello! 👋 What would you like to learn today?
+        </div>
+    `;
+
+    document.getElementById("aiStatus").textContent =
+        "Chat cleared. Ready for a new question.";
+}
+
 function comingSoon(feature) {
     alert(feature + " will be available soon!");
 }
+
+// Send question using Enter; Shift + Enter creates a new line.
+document.getElementById("aiQuestion").addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendAIQuestion();
+    }
+});
+
 </script>
 
 </body>
